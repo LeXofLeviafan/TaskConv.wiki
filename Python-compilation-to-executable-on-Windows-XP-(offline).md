@@ -1,5 +1,3 @@
-# Python compilation to executable on Windows XP (offline)
-
 A python script, along with its runtime dependencies, can be compiled into a portable executable using [PyInstaller](https://pyinstaller.org).
 
 It may be either a folder containing the executable binary and other files, or a standalone executable which unpacks said files into a temporary folder before running (slower startup depending on executable size, but more portable as a result). The latter is enabled by option `--onefile`.
@@ -8,11 +6,11 @@ Additionally, on Windows there's a distinction between console and windowed appl
 
 A basic usage example can be found in [the TaskConv compile script](https://github.com/LeXofLeviafan/TaskConv/blob/master/TaskConv/scripts/compile.sh#L4); it places the generated `.spec` file inside the `build/` artifacts folder (so that it's removed after compilation), enables `--onefile` mode, sets output directory to `.`, and indicates the main Python module file.
 
-## Setup instructions
+# Setup instructions
 
 This had been tested for two Python versions: **3.3.2** (the one installed on DL servers), and **3.4.4** (the newest supported by WinXP).
 
-### Setup Windows SDK
+## Setup Windows SDK
 
 * Uninstall **Microsoft Visual C++ 2010 Redistributable** if present (all versions and architectures).  
   If present, it can cause an error on Windows SDK 7.1 installation.
@@ -27,7 +25,7 @@ This had been tested for two Python versions: **3.3.2** (the one installed on DL
 * Reinstall **Microsoft Visual C++ 2010 Redistributable** ([`vcredist_x86.exe`][MSVC 2010 SP1 redistributable]).
 * The `setuptools` Python package version must be at least 24.0. ([`setuptools-39.2.0.zip`][setuptools])
 
-### Fix `vcvarsall.bat` in Windows SDK installation
+## Fix `vcvarsall.bat` in Windows SDK installation
 
 (_It's broken after installation, for whatever reason._)
 
@@ -36,7 +34,7 @@ This had been tested for two Python versions: **3.3.2** (the one installed on DL
 * In `C:\Program Files\Microsoft Visual Studio 10.0\Common7\Tools\VCVarsQueryRegistry.bat`,
   replace `v7.0A` with `v7.1` in the line 26 (`:GetWindowsSdkDirHelper`)
 
-### Install PyInstaller (globally or in a venv)
+## Install PyInstaller (globally or in a venv)
 
 Install `pywin32==221` ([`pywin32-221.zip`][pywin32] – run `py setup3.py install`)  
 Install [`pypiwin32==221`][pypiwin32 stub] (a stub would work, too)  
